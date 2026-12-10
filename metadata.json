@@ -1,0 +1,6 @@
+{
+  "name": "Grand Parlor",
+  "description": "All-in-one classic board and tabletop gaming suite for Android, iOS, and web featuring 14 games playable online or offline against computer AI, multi-ID accounts with full account deletion, and a layered SVG crest studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
