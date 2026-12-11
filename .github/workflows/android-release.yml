@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag to create (for example, v1.0.0)
+        description: Release tag to create (for example, v1.0.1)
         required: true
         type: string
-        default: v1.0.0
+        default: v1.0.1
 
 permissions:
   contents: read
@@ -36,14 +36,17 @@ jobs:
       - name: Install web dependencies
         run: bun install --frozen-lockfile
 
-      - name: Install Capacitor
-        run: bun add @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+      - name: Install Capacitor and asset generator
+        run: bun add @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets
 
       - name: Build web app
         run: bun run build
 
       - name: Generate Android project
         run: bunx cap add android
+
+      - name: Generate Android launcher icons
+        run: bunx capacitor-assets generate --android --iconBackgroundColor '#005b23'
 
       - name: Sync web app to Android
         run: bunx cap sync android
@@ -77,8 +80,8 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Grand Parlor Android ${{ inputs.tag }}
           body: >-
-            Debug-signed Android APK for installing Grand Parlor. Offline/local games are available.
-            Sign-in, generated artwork, and online multiplayer need a deployed server and are not
-            configured in this build.
+            Debug-signed Android APK with custom Grand Parlor launcher icon. Offline/local games are
+            available. Sign-in, generated artwork, and online multiplayer need a deployed server and
+            are not configured in this build.
           files: release/app-debug.apk
           fail_on_unmatched_files: true
